@@ -210,7 +210,8 @@ class TestMistralDiscovery(TestCase):
         with override_settings(LLM_ENDPOINT="https://other.example/v1"):
             self.client.get("/api/documents/chat/models/")
         ApplicationConfiguration(
-            chat_mistral_models="allowed", chat_mistral_api_key="key",
+            chat_mistral_models="allowed",
+            chat_mistral_api_key="key",
         ).save()
         result = self.client.get("/api/documents/chat/models/").json()
         assert [m["id"] for m in result["models"]] == ["default", "mistral:allowed"]
